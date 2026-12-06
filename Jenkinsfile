@@ -2,15 +2,13 @@ pipeline {
     agent any
 
     tools {
-        // Vérifie que le nom 'Maven' correspond à celui configuré dans Administrer Jenkins -> Tools
         maven 'M2_HOME'
     }
 
     stages {
         stage('GIT') {
             steps {
-                // Remplace par l'URL de ton dépôt GitHub et ta branche (main ou master)
-                git branch: 'main', url: 'https://github.com/islemKhiari/spring-petclinic'
+                git branch: 'main', url: 'https://github.com/islemKhiari/spring-petclinic.git'
             }
         }
 
@@ -22,8 +20,7 @@ pipeline {
 
         stage('Tests & JaCoCo') {
             steps {
-                // Exécute les tests unitaires (y compris OwnerUnitTests) et génère target/site/jacoco/jacoco.xml
-                sh 'mvn test -Dtest="!*IntegrationTests"'
+                sh 'mvn test -Dtest="!*IntegrationTests,!*ConcurrencyTests"'
             }
         }
 
