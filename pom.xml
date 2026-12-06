@@ -34,6 +34,13 @@
     <maven-checkstyle.version>3.6.0</maven-checkstyle.version>
     <nohttp-checkstyle.version>0.0.11</nohttp-checkstyle.version>
     <spring-format.version>0.0.48</spring-format.version>
+
+    <!-- Configuration SonarQube & JaCoCo -->
+    <sonar.host.url>http://192.168.33.10:9000</sonar.host.url>
+    <sonar.projectKey>pet</sonar.projectKey>
+    <sonar.token>sqp_8fcb435e244c8baf29a240aa616ba53aaa51318a</sonar.token>
+    <sonar.login>sqp_8fcb435e244c8baf29a240aa616ba53aaa51318a</sonar.login>
+    <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
   </properties>
 
   <dependencies>
@@ -265,7 +272,7 @@
             <goals>
               <goal>report</goal>
             </goals>
-            <phase>prepare-package</phase>
+            <phase>test</phase>
           </execution>
         </executions>
       </plugin>
@@ -287,6 +294,7 @@
         <groupId>org.cyclonedx</groupId>
         <artifactId>cyclonedx-maven-plugin</artifactId>
       </plugin>
+      
     </plugins>
   </build>
   <licenses>
