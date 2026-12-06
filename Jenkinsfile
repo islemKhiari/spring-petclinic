@@ -10,7 +10,7 @@ pipeline {
         stage('GIT') {
             steps {
                 // Remplace par l'URL de ton dépôt GitHub et ta branche (main ou master)
-                git branch: 'main', url: 'https://https://github.com/islemKhiari/spring-petclinic'
+                git branch: 'main', url: 'https://github.com/islemKhiari/spring-petclinic'
             }
         }
 
