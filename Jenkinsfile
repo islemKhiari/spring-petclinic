@@ -3,14 +3,14 @@ pipeline {
 
     tools {
         // Vérifie que le nom 'Maven' correspond à celui configuré dans Administrer Jenkins -> Tools
-        maven 'Maven'
+        maven 'M2_HOME'
     }
 
     stages {
         stage('GIT') {
             steps {
                 // Remplace par l'URL de ton dépôt GitHub et ta branche (main ou master)
-                git branch: 'main', url: 'https://github.com/TON_UTILISATEUR/TON_REPO.git'
+                git branch: 'main', url: 'https://https://github.com/islemKhiari/spring-petclinic'
             }
         }
 
