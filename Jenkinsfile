@@ -30,7 +30,7 @@ pipeline {
         stage('SonarQube') {
             steps {
                 withSonarQubeEnv('sq1_server') {
-                    sh 'mvn sonar:sonar'
+                    sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'
                 }
             }
         }
